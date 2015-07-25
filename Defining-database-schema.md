@@ -28,7 +28,8 @@ DBFactory.open("my database", {
 }).then((database) => {
   // connection successfuly established!
 
-  database.close() // do not forget to close the connection when you are done
+  database.close() // do not forget to close the connection when you are
+                   // done
 }).catch((error) => {
   // Failed to establish the connection. Check the description of the error
   // for more details.
@@ -54,7 +55,8 @@ DBFactory.open("my database",
 }).then((database) => {
   // connection successfuly established!
 
-  database.close() // do not forget to close the connection when you are done
+  database.close() // do not forget to close the connection when you are
+                   // done
 }).catch((error) => {
   // Failed to establish the connection. Check the description of the error
   // for more details.
@@ -145,7 +147,8 @@ DBFactory.open("my database", {
 }).then((database) => {
   // connection successfuly established!
 
-  database.close() // do not forget to close the connection when you are done
+  database.close() // do not forget to close the connection when you are
+                   // done
 }).catch((error) => {
   // Failed to establish the connection. Check the description of the error
   // for more details.
