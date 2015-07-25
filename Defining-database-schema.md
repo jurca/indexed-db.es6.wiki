@@ -10,8 +10,8 @@ The simplest way to define a database schema for yuor application is using a pla
 import DBFactory from "bower_components/indexed-db.es6/DBFactory"
 
 DBFactory.open("my database", {
-  version: 1, // it is good practice to set the initial schema version number
-              // to 1
+  version: 1, // it is good practice to set the initial schema version
+              // number to 1
   objectStores: [{
     name: "fooBar",
     keyPath: null, // use a string or an array of strings to use in-line
