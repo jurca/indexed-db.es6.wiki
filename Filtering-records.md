@@ -4,11 +4,11 @@ Most of the APIs allow for complex filtering of records. Due to its complexity, 
 
 The filtering options are:
 
-- [No filtering](#No-filtering)
-- [Matching a single record by primary key](#Matching-a-single-record-by-primary-key)
-- [Matching several records by a range of primary key values](#Matching-several-records-by-a-range-of-primary-key-values)
-- [Template object](#Template-object)
-- [Predicate function](#Predicate-function)
+- [No filtering](#no-filtering)
+- [Matching a single record by primary key](#matching-a-single-record-by-primary-key)
+- [Matching several records by a range of primary key values](#matching-several-records-by-a-range-of-primary-key-values)
+- [Template object](#template-object)
+- [Predicate function](#predicate-function)
 
 ## No filtering
 
