@@ -146,4 +146,4 @@ database.runTransaction("fooBar", (fooBar) => {
 })
 ```
 
-All of arguments of the `deleteQuery()` method are optional. The default values of the arguments for filtering, sorting, and limiting the query are the same as in case of the `query()` method.
+All of the arguments of the `deleteQuery()` method are optional. The default values of the arguments for filtering, sorting, and limiting the query are the same as in case of the `query()` method.
