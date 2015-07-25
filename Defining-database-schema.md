@@ -10,11 +10,13 @@ The simplest way to define a database schema for yuor application is using a pla
 import DBFactory from "bower_components/indexed-db.es6/DBFactory"
 
 DBFactory.open("my database", {
-  version: 1, // it is good practice to set the initial schema version number to 1
+  version: 1, // it is good practice to set the initial schema version number
+              // to 1
   objectStores: [{
     name: "fooBar",
-    keyPath: null, // use a string or an array of strings to use in-line keys, or null to use out-of-line
-                   // keys. the keyPath field is optional and defaults to null
+    keyPath: null, // use a string or an array of strings to use in-line
+                   // keys, or null to use out-of-line keys. the keyPath
+                   // field is optional and defaults to null
     autoIncrement: true, // optional, defaults to false
     indexes: [{ // optional, defaults to an empty array
       name: "some index",
@@ -28,7 +30,8 @@ DBFactory.open("my database", {
 
   database.close() // do not forget to close the connection when you are done
 }).catch((error) => {
-  // Failed to establish the connection. Check the description of the error for more details.
+  // Failed to establish the connection. Check the description of the error
+  // for more details.
 })
 ```
 
@@ -53,7 +56,8 @@ DBFactory.open("my database",
 
   database.close() // do not forget to close the connection when you are done
 }).catch((error) => {
-  // Failed to establish the connection. Check the description of the error for more details.
+  // Failed to establish the connection. Check the description of the error
+  // for more details.
 })
 ```
 
@@ -92,7 +96,8 @@ DBFactory.open("my database", {
       return record
     }
   }], // optional, defaults to empty array
-  objectStores: [{ // object stores can be added, removed, or have their indexes modified
+  objectStores: [{ // object stores can be added, removed, or have their
+                   // indexes modified
     name: "fooBar",
     autoIncrement: true,
     indexes: [{ // indexes can be created, removed and modified
@@ -104,7 +109,8 @@ DBFactory.open("my database", {
       keyPath: "meta.lastUpdate"
     }]
   }],
-  after: (transaction, records) => { // optional, defaults to a blank function
+  after: (transaction, records) => { // optional, defaults to a blank
+                                     // function
     let fooBar = transaction.getObjectStore("fooBar")
     return PromiseSync.all(records.fooBar.map((recordAndKey) => {
       let {record, key} = recordAndKey
@@ -113,8 +119,8 @@ DBFactory.open("my database", {
   }
 }, {
   version: 3,
-  fetchBefore: ["fooBar"], // you can use simple strings containing object store names if no preprocessing is
-                           // needed
+  fetchBefore: ["fooBar"], // you can use simple strings containing object
+                           // store names if no preprocessing is needed
   objectStores: [{
     name: "fooBarBaz",
     keyPath: "id",
@@ -132,7 +138,8 @@ DBFactory.open("my database", {
     let fooBarBaz = transaction.getObjectStore("fooBarBaz")
     return PromiseSync.all(records.fooBar.map((recordAndKey) => {
       let {record} = recordAndKey
-      return fooBarBaz.add(record) // this will generate new primary keys for all records
+      return fooBarBaz.add(record) // this will generate new primary keys
+                                   // for all records
     }))
   }
 }).then((database) => {
@@ -140,7 +147,8 @@ DBFactory.open("my database", {
 
   database.close() // do not forget to close the connection when you are done
 }).catch((error) => {
-  // Failed to establish the connection. Check the description of the error for more details.
+  // Failed to establish the connection. Check the description of the error
+  // for more details.
 })
 ```
 
