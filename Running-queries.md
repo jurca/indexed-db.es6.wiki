@@ -89,3 +89,61 @@ database.getObjectStore("fooBar").query(
   // at most 3 records will be in the records array
 })
 ```
+
+# Updating records
+
+Queries can also be used to modify multiple records easily. Update queries can only be executed within a read-write transaction. An example update query is show below:
+
+```javascript
+database.runTransaction("fooBar", (fooBar) => {
+  return fooBar.updateQuery()((record, primaryKey) => {
+    // modify the record here
+    return modifiedRecord
+  })
+}).then((recordCount) => {
+  // the recordCount is the number of modified records
+}).catch((error) => {
+  // something went wrong, check the error details
+})
+```
+
+Notice that the `updateQuery()` method returns a function that accepts the record modification callback and then executes the query. This allows us to skip the default values of parameters.
+
+Just like with the record fetching queries, it is possible to specify filtering, sorting, starting record offset and the maximum number of records to match:
+
+```javascript
+database.runTransaction("fooBar", (fooBar) => {
+  return fooBar.updateQuery(
+    filter,
+    sorting,
+    startOffset,
+    maxRecords
+  )((record, primaryKey) => {
+    // modify the record here
+    return modifiedRecord
+  })
+})
+```
+
+The default values of the arguments for filtering, sorting, and limiting the query are the same as in case of the `query()` method.
+
+## Deleting records
+
+Finally, queries can be used to delete records in read-write transactions:
+
+```javascript
+database.runTransaction("fooBar", (fooBar) => {
+  return fooBar.deleteQuery(
+    filter,
+    sorting,
+    startOffset,
+    maxRecords
+  )
+}).then((recordCount) => {
+  // the recordCount is the number of modified records
+}).catch((error) => {
+  // something went wrong, check the error details
+})
+```
+
+All of arguments of the `deleteQuery()` method are optional. The default values of the arguments for filtering, sorting, and limiting the query are the same as in case of the `query()` method.
