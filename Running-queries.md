@@ -18,7 +18,7 @@ database.getObjectStore("fooBar").query().then((records) => {
 })
 ```
 
-The query can be filtered:
+The query can be filtered (filtering is, due to its many options, described on a separate page [here](Filtering-records)):
 
 ```javascript
 database.getObjectStore("fooBar").query(someFilter).then((records) => {
