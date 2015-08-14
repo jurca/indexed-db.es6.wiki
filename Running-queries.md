@@ -1,10 +1,8 @@
-# Running queries
-
 Indexed-db.es6 comes with a built-in query engine allowing you to run complex queries on your database instead of having to resolve to using only the low-level APIs. The query engine uses a cost-based query optimizer to run the queries at the best possible performance.
 
 The `database` variable in all code examples is an opened database connection created using the `DBFactory.open(...)` method as described in the [Defining database schema](Defining-database-schema) page.
 
-## Fetching records
+# Fetching records
 
 Probably the easiest way to fetch records usign a query is as follows:
 
@@ -127,7 +125,7 @@ database.runTransaction("fooBar", (fooBar) => {
 
 The default values of the arguments for filtering, sorting, and limiting the query are the same as in case of the `query()` method.
 
-## Deleting records
+# Deleting records
 
 Finally, queries can be used to delete records in read-write transactions:
 
