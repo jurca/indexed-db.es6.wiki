@@ -21,3 +21,5 @@ objectStore.get(primaryKeyOrKeyRange).then((record) => {
 ```
 
 When a key range is used, the method resolves to the first record matching the range.
+
+Since it is impossible to tell between the record existing and being `undefined` and the record not existing, it is recommended to use the `exists()` method to test record existence instead.
