@@ -40,3 +40,18 @@ database.runTransaction(["fooBar", "baz"], (fooBar, baz) => {
 ```
 
 Both the object stores using the in-line and the out-of-line keys can generate primary keys for new records automatically if the `autoIncrement` flag is set on the object store.
+
+# Updating existing records
+
+Updating an existing record look pretty simillar to creating a new record, but is done using the `put()` method:
+
+```javascript
+database.runTransaction(["fooBar", "baz"], (fooBar, baz) => {
+  fooBar.put(newRecord, outOfLineKey)
+  return baz.put(otherNewRecord) // in-line keys
+}).then((id) => {
+  // id is the primary key of the otherNewRecord
+}).catch((error)) => {
+  // something went wrong
+})
+```
