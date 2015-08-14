@@ -1,8 +1,6 @@
-# Defining database schema
-
 You may define multiple databases in your web application. Each database has a name and a version (see below for details on schema versioning). To use an indexed.db-es6 database, you need to provide a schema for it. The database schema describes the structure of the database and how the data will be organized within it.
 
-## Basic schema
+# Basic schema
 
 The simplest way to define a database schema for yuor application is using a plain object:
 
@@ -65,7 +63,7 @@ DBFactory.open("my database",
 
 The schema classes check the input you provide to their constructors, but unlike the plain objects, they are harder to extend (which may be an issue in case indexed-db.es6 get a support for plug-ins). Feel free to pick any of these two options you are more comfortable with.
 
-## Schema versioning
+# Schema versioning
 
 Since IndexedDB is an HTML5 database stored at the client side and you may issue updates to your web application, the schema is versioned and it is always necessary to provide schema for all past and the current version of your application's database.
 
@@ -168,7 +166,7 @@ The `after` callback will receive the read-write `Transaction` instance, which i
 
 The `after` callback must return a `PromiseSync` (like all transaction operations do), which is a synchronous alternative to the `Promise/A+` native ES6 promises. This is necessary, because an asynchronous promise could execute its callback chain **after** the transaction is committed automatically by the browser due to no operation pending and break the schema and data migration process. Also, Firefox allows executing operations on a transaction only from the call stack that created the transaction or triggered a transaction operation completion callback.
 
-## Observing database schema migration
+# Observing database schema migration
 
 Migrating the database schema may take some time if there are multiple schema versions to iterate through and records have to be fetched and updated. To improve the UX while your application is being updated, you may want to observe whether a schema migration is in progress.
 
