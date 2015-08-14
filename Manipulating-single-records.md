@@ -10,8 +10,9 @@ Note that the methods described here (and all methods for operations within a tr
 
 Single records can be fetched using the `get()` method:
 
-```
-database.getObjectStore("fooBar").get(primaryKeyOrKeyRange).then((record) => {
+```javascript
+let objectStore = database.getObjectStore("fooBar")
+objectStore.get(primaryKeyOrKeyRange).then((record) => {
   // do something with the record
   // the record is undefined if the record does not exist
 }).catch((error) => {
