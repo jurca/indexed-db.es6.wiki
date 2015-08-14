@@ -1,5 +1,3 @@
-# THIS PAGE IS CURRENTLY BEING WRITTEN
-
 Indexed-db.es6 provides simple methods for manipulating single records. The methods are based on the native IndexedDB API.
 
 The `database` variable in all code examples is an opened database connection created using the `DBFactory.open(...)` method as described in the [Defining database schema](Defining-database-schema) page.
@@ -55,3 +53,19 @@ database.runTransaction(["fooBar", "baz"], (fooBar, baz) => {
   // something went wrong
 })
 ```
+
+# Deleting records
+
+Records can be deleted using the `delete()` method:
+
+```javascript
+database.runTransaction("fooBar", (fooBar) => {
+  fooBar.delete(primaryKeyOrKeyRangeOrFilter)
+}).then(() => {
+  // records have been deleted
+}).catch((error)) => {
+  // something went wrong
+})
+```
+
+The `delete()` method allows deletion of multiple records by using a key range or a filter. Filters are described in detail [here](Filtering-records).
