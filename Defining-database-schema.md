@@ -5,7 +5,7 @@ You may define multiple databases in your web application. Each database has a n
 The simplest way to define a database schema for yuor application is using a plain object:
 
 ```javascript
-import DBFactory from "bower_components/indexed-db.es6/DBFactory"
+import DBFactory from "indexed-db.es6/es2015/DBFactory"
 
 DBFactory.open("my database", {
   version: 1, // it is good practice to set the initial schema version
@@ -37,12 +37,10 @@ DBFactory.open("my database", {
 In case you prefer a more type-checked approach, you may use the schema-declaration classes:
 
 ```javascript
-import DBFactory from "bower_components/indexed-db.es6/DBFactory"
-import DatabaseSchema from
-    "bower_components/indexed-db.es6/schema/DatabaseSchema"
-import ObjectStoreSchema from
-    "bower_components/indexed-db.es6/schema/ObjectStoreSchema"
-import IndexSchema from "bower_components/indexed-db.es6/schema/IndexSchema"
+import DBFactory from "indexed-db.es6/es2015/DBFactory"
+import DatabaseSchema from "indexed-db.es6/es2015/schema/DatabaseSchema"
+import ObjectStoreSchema from "indexed-db.es6/es2015/schema/ObjectStoreSchema"
+import IndexSchema from "indexed-db.es6/es2015/schema/IndexSchema"
 
 DBFactory.open("my database",
   new DatabaseSchema(1,
@@ -70,8 +68,8 @@ Since IndexedDB is an HTML5 database stored at the client side and you may issue
 As an example, let's take our schema we used above (with the fields using the default values being left out) and see what it may look like after being upgraded twice:
 
 ```javascript
-import DBFactory from "bower_components/indexed-db.es6/DBFactory"
-import PromiseSync from "bower_components/indexed-db.es6/PromiseSync"
+import DBFactory from "indexed-db.es6/es2015/DBFactory"
+import PromiseSync from "indexed-db.es6/es2015/PromiseSync"
 
 DBFactory.open("my database", {
   version: 1,
